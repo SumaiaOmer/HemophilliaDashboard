@@ -315,7 +315,8 @@ export const PatientForm: React.FC<PatientFormProps> = ({
       const normalized1 = normalizePhoneValue(patient.contactNumber1 || patient.contactNumber);
       const normalized2 = normalizePhoneValue(patient.contactNumber2);
 
-      setInhibitorStatus(parseInhibitorStatus(patient.HasInhibitors ?? patient.hasInhibitors ?? patient.inhibitor));
+      const parsedInhibitorStatus = parseInhibitorStatus(patient.HasInhibitors ?? patient.hasInhibitors ?? patient.inhibitor);
+      setInhibitorStatus(parsedInhibitorStatus);
 
       setFormData({
         fullName: patient.fullName || '',
@@ -366,11 +367,11 @@ export const PatientForm: React.FC<PatientFormProps> = ({
           if (!fh || String(fh).toLowerCase() === 'none') return '';
           return reverseMap[String(fh)] || String(fh).toLowerCase();
         })(),
-        HasInhibitors: toInhibitorStatusValue(inhibitorStatus),
-        hasInhibitors: toInhibitorStatusValue(inhibitorStatus),
-        inhibitorLevel: inhibitorStatus === 'yes' ? inheritedInhibitorLevel : undefined,
-        inhibitorScreeningDate: inhibitorStatus === 'yes' ? inheritedInhibitorScreeningDate : '',
-        inhibitors: inhibitorStatus === 'yes' ? normalizedInhibitors : [],
+        HasInhibitors: toInhibitorStatusValue(parsedInhibitorStatus),
+        hasInhibitors: toInhibitorStatusValue(parsedInhibitorStatus),
+        inhibitorLevel: parsedInhibitorStatus === 'yes' ? inheritedInhibitorLevel : undefined,
+        inhibitorScreeningDate: parsedInhibitorStatus === 'yes' ? inheritedInhibitorScreeningDate : '',
+        inhibitors: parsedInhibitorStatus === 'yes' ? normalizedInhibitors : [],
         HasChronicDiseases: hasChronicDiseasesValue,
         chronicDiseases: chronicDiseasesArray,
         chronicDiseaseOther: patient.chronicDiseaseOther || '',
